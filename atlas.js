@@ -14,6 +14,7 @@
   const layers = {
     safe_zone: { label: "Safe zones", color: "#a6deb1", start: true },
     encounter: { label: "Boss and elite areas", color: "#f5a298", start: true },
+    animal_spawn: { label: "Animal spawns", color: "#e5aa66" },
     quest_site: { label: "Quest interactions", color: "#e8d591" },
     zone: { label: "Districts", color: "#e7bb55", start: true },
     npc: { label: "NPCs and quest givers", color: "#66d1d2", start: true },
@@ -28,6 +29,7 @@
   const kindLabels = {
     safe_zone: "Safe zone", sickbay: "Sickbay", quest_site: "Quest interaction",
     boss_arena: "Possible boss arena", named_elite: "Named elite encounter",
+    animal_spawn: "Animal spawn area",
     zone: "District", npc: "NPC", interactable: "Map interactable", stronghold: "Faction stronghold",
     claim: "Claim site", resource_node: "Harvest or scavenging", loot_spawner: "Loot",
     fishing_spawner: "Fishing", interactable_spawner: "Interactive object",
@@ -60,7 +62,8 @@
   const layerCounts = new Map();
   const number = new Intl.NumberFormat("en-US");
   const coordinates = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2, useGrouping: false });
-  const points = data.points;
+  const animalSpawns = window.atlasAnimalSpawns || [];
+  const points = [...data.points, ...animalSpawns];
   const counts = Object.create(null);
   const actions = new Set();
   const qualities = new Set();
@@ -76,6 +79,7 @@
   const maxScale = () => Math.max(4, view.fit * 32);
   let paperStyle = "paper";
   let resourceAction = "";
+  let animalSpecies = "";
   let resourceQuality = "";
   let visiblePoints = [];
   let selected = null;
@@ -506,10 +510,14 @@
 
   function syncLayers() {
     visiblePoints = points.filter((point) => activeLayers.has(point.layer) &&
+      (point.layer !== "animal_spawn" || !animalSpecies || point.species.includes(animalSpecies)) &&
       (point.layer !== "resource_node" ||
         ((!resourceAction || point.name === resourceAction) &&
          (!resourceQuality || (point.quality || "Unverified") === resourceQuality))));
     $("resource-control").hidden = !activeLayers.has("resource_node");
+    $("animal-control").hidden = !activeLayers.has("animal_spawn");
+    const animalCount = animalSpecies ? animalSpawns.filter(point => point.species.includes(animalSpecies)).length : animalSpawns.length;
+    layerCounts.get("animal_spawn").textContent = number.format(animalCount);
     const resourceCount = activeLayers.has("resource_node") ?
       visiblePoints.reduce((count, point) => count + (point.kind === "resource_node" ? 1 : 0), 0) : counts.resource_node;
     layerCounts.get("resource_node").textContent = number.format(resourceCount || 0);
@@ -551,6 +559,13 @@
   for (const name of [...actions].sort((a, b) => a.localeCompare(b))) {
     $("resource-type").add(new Option(name, name));
   }
+  for (const species of [...new Set(animalSpawns.flatMap(point => point.species))].sort()) {
+    $("animal-species").add(new Option(species, species));
+  }
+  $("animal-species").addEventListener("change", (event) => {
+    animalSpecies = event.target.value;
+    syncLayers();
+  });
   $("resource-type").addEventListener("change", (event) => {
     resourceAction = event.target.value;
     syncLayers();
@@ -569,6 +584,7 @@
       if (input.checked) activeLayers.add(key);
     }
     resourceAction = $("resource-type").value = "";
+    animalSpecies = $("animal-species").value = "";
     resourceQuality = $("resource-quality").value = "";
     $("boundaries").checked = false;
     $("zone-colors").checked = true;
@@ -670,6 +686,9 @@
     if (center) {
       activeLayers.add(point.layer);
       layerInputs.get(point.layer).checked = true;
+      if (point.layer === "animal_spawn" && animalSpecies && !point.species.includes(animalSpecies)) {
+        animalSpecies = $("animal-species").value = "";
+      }
       if (point.layer === "resource_node" && resourceAction && resourceAction !== point.name) {
         resourceAction = $("resource-type").value = "";
       }
@@ -714,6 +733,10 @@
       return point.roles?.includes("quest_giver") ? "Speak with this character about quests." : "";
     }
     if (point.kind === "named_elite") return point.enemy?.type ? "Elite " + point.enemy.type : "Named elite enemy";
+    if (point.kind === "animal_spawn") {
+      const levels = point.difficultyLevels.join(", ");
+      return "Possible spawn or patrol area · Difficulty " + levels + (point.elite ? " · Elite animals possible" : "");
+    }
     if (point.encounterNote) return point.encounterNote;
     if (point.kind === "interactable") {
       const actions = {

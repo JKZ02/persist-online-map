@@ -7,6 +7,7 @@
   <title>Ashwater Atlas</title>
   <link rel="stylesheet" href="atlas.css">
   <script defer src="atlas-data.js"></script>
+  <script defer src="animal-spawns.js"></script>
   <script defer src="resource-yields.js"></script>
   <script defer src="route-planner.js"></script>
   <script defer src="atlas.js"></script>
@@ -19,6 +20,7 @@
     </div>
     <div class="header-actions">
       <a class="header-link" href="recipes.html">Recipes</a>
+      <a class="header-link" href="equipment.html">Equipment</a>
       <div class="basemaps" role="group" aria-label="Map style">
         <button type="button" data-map="paper" aria-pressed="true">Paper</button>
         <button type="button" data-map="terrain" aria-pressed="false">Terrain</button>
@@ -89,6 +91,10 @@
       <section class="layers-panel">
         <div class="section-title"><h2>Map layers</h2><button id="reset-layers" type="button">Reset</button></div>
         <div id="layers"></div>
+        <div id="animal-control" class="resource-control" hidden>
+          <label for="animal-species">Animal species</label>
+          <select id="animal-species"><option value="">All species</option></select>
+        </div>
         <div id="resource-control" class="resource-control" hidden>
           <label for="resource-type">Harvest action</label>
           <select id="resource-type"><option value="">All harvest actions</option></select>

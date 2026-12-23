@@ -185,3 +185,6 @@ input[type="checkbox"] { width: 15px; height: 15px; margin: 0; accent-color: var
   .layer-row { min-height: 44px; }
   .search-field input { font-size: 16px; }
 }
+@media (max-width: 460px) {
+  .masthead { height: auto; min-height: 62px; flex-wrap: wrap; padding-block: 8px; }
+}

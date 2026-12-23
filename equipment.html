@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172324">
+  <title>Equipment | Ashwater Atlas</title>
+  <link rel="stylesheet" href="atlas.css">
+  <link rel="stylesheet" href="recipes.css">
+  <link rel="stylesheet" href="equipment.css">
+  <script defer src="equipment-data.js"></script>
+  <script defer src="equipment.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">✦</span>
+      <div><h1>Ashwater Atlas</h1><p>Persist Online world map</p></div>
+    </div>
+    <nav class="header-actions" aria-label="Atlas pages">
+      <a class="header-link" href="index.html">World map</a>
+      <a class="header-link" href="recipes.html">Recipes</a>
+    </nav>
+  </header>
+  <main class="recipe-browser" aria-labelledby="equipment-title">
+    <h2 id="equipment-title">Equipment</h2>
+    <nav id="equipment-sections" class="equipment-sections" aria-label="Equipment sections">
+      <button type="button" data-section="Weapons" aria-pressed="true">Weapons</button>
+      <button type="button" data-section="Tools" aria-pressed="false">Tools</button>
+      <button type="button" data-section="Gear" aria-pressed="false">Gear</button>
+      <button type="button" data-section="Mods" aria-pressed="false">Mods</button>
+    </nav>
+    <div class="equipment-filters">
+      <label>Search equipment<input id="equipment-search" type="search" placeholder="Search by name, type, or effect"></label>
+      <label>Filter by type<select id="equipment-type"></select></label>
+      <label>Sort by<select id="equipment-sort"></select></label>
+    </div>
+    <p id="equipment-note" class="recipe-status"></p>
+    <p id="equipment-status" class="recipe-status" role="status"></p>
+    <ul class="recipe-grid" id="equipment-results"></ul>
+  </main>
+</body>
+</html>

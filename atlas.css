@@ -45,6 +45,30 @@ canvas:focus-visible { outline-offset: -3px; }
 canvas.dragging { cursor: grabbing; }
 canvas.over-marker { cursor: pointer; }
 .sidebar { grid-column: 1; grid-row: 1; min-height: 0; overflow: auto; border-right: 1px solid var(--line); }
+.quest-panel-nav {
+  position: sticky; top: 0; z-index: 1; display: flex; gap: 6px; padding: 10px 12px;
+  background: var(--panel); border-bottom: 1px solid var(--line);
+}
+.quest-panel-nav button, .quest-guide-locations button, #quest-search {
+  color: var(--text); background: var(--panel-high); border: 1px solid var(--line); border-radius: 6px;
+}
+.quest-panel-nav button { flex: 1; padding: 7px; }
+.quest-panel-nav button[aria-pressed="true"] { color: #24281d; background: var(--accent); font-weight: 650; }
+#quest-guide { padding: 12px; }
+#quest-guide h2 { margin: 0 0 10px; font-size: 19px; }
+#quest-search { display: block; width: 100%; padding: 8px; margin: 4px 0 10px; }
+.quest-mapped-filter, #quest-results-status { color: var(--muted); font-size: 13px; }
+.quest-guide-card { margin-bottom: 7px; border: 1px solid var(--line); border-radius: 7px; overflow-wrap: anywhere; }
+.quest-guide-card summary { padding: 9px; cursor: pointer; font-weight: 650; }
+.quest-guide-card[open] summary { color: var(--accent); background: var(--panel-high); }
+.quest-guide-card > div { padding: 8px 10px; font-size: 13px; }
+.quest-guide-card h3 { font-size: 13px; margin: 8px 0 4px; }
+.quest-guide-card p { margin: 5px 0; }
+.quest-guide-card ul { margin: 4px 0 10px; padding-left: 18px; }
+.quest-guide-locations { display: grid; gap: 5px; }
+.quest-guide-locations button { text-align: left; padding: 6px 8px; }
+.quest-guide-locations button:hover { border-color: var(--accent); }
+.quest-guide-locations small { display: block; color: var(--accent); }
 .search-panel, .layers-panel { padding: 19px 19px 16px; }
 .search-panel { border-bottom: 1px solid var(--line); }
 .search-panel > label, .section-title h2 { font-size: 15px; font-weight: 650; }

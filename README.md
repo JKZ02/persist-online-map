@@ -1,4 +1,4 @@
-# Ashwater Atlas
+# Persist Atlas
 
 Open `index.html` in a browser. If you downloaded the ZIP, extract it first and keep the whole folder together. The atlas works offline. To host it yourself, upload the entire folder as a static site.
 
@@ -10,6 +10,7 @@ Open `index.html` in a browser. If you downloaded the ZIP, extract it first and 
 - Open **Recipes** to browse cooking recipes with item icons. Search by recipe name or ingredient, or select an ingredient to find recipes that use it.
 - Open **Equipment** to compare base weapon DPS, browse tools and armor, or look up mod effects.
 - Enable **Animal spawns** under **Map layers** and select a species to narrow the possible spawn and patrol areas.
+- Open **Quests** in the map sidebar to search objectives and jump to related NPCs, interactions, and districts.
 - Hover inside a district for its shape, area type, and original difficulty stars. Click or tap the district, or select it from search, to keep those details open.
 - Select a marker to see its game coordinates. Select a cluster to zoom in or list the locations it contains when you reach maximum zoom.
 - Open **Resource route planner**, pick a starting location, and add each resource you want with its target number of stops. Set your quality range and choose whether to return to the start. The map shows numbered stops and an estimated distance. Use the list to inspect individual stops.

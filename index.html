@@ -4,19 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#172324">
-  <title>Ashwater Atlas</title>
+  <title>Persist Atlas</title>
   <link rel="stylesheet" href="atlas.css">
   <script defer src="atlas-data.js"></script>
   <script defer src="animal-spawns.js"></script>
   <script defer src="resource-yields.js"></script>
   <script defer src="route-planner.js"></script>
+  <script defer src="quest-data.js"></script>
+  <script defer src="quest-guide.js"></script>
   <script defer src="atlas.js"></script>
 </head>
 <body>
   <header class="masthead">
     <div class="brand">
       <span class="brand-mark" aria-hidden="true">✦</span>
-      <div><h1>Ashwater Atlas</h1><p>Persist Online world map</p></div>
+      <div><h1>Persist Atlas</h1><p>Persist Online world map</p></div>
     </div>
     <div class="header-actions">
       <a class="header-link" href="recipes.html">Recipes</a>
@@ -60,6 +62,19 @@
       <p class="map-error" id="map-error" role="alert" hidden></p>
     </section>
     <aside class="sidebar" aria-label="Find and filter locations">
+      <nav class="quest-panel-nav" aria-label="Map panels">
+        <button type="button" id="show-map-controls" aria-controls="map-controls" aria-pressed="true">Map controls</button>
+        <button type="button" id="show-quest-guide" aria-controls="quest-guide" aria-pressed="false">Quests</button>
+      </nav>
+      <section id="quest-guide" aria-labelledby="quest-guide-title" hidden>
+        <h2 id="quest-guide-title">Quests</h2>
+        <label for="quest-search">Search quests</label>
+        <input id="quest-search" type="search" placeholder="Quest, objective, or location">
+        <label class="quest-mapped-filter"><input id="quest-mapped" type="checkbox"> Only quests with map locations</label>
+        <p id="quest-results-status" role="status"></p>
+        <div id="quest-guide-results"></div>
+      </section>
+      <div id="map-controls">
       <details class="layers-panel" id="route-panel">
         <summary>Resource route planner</summary>
         <div class="resource-control">
@@ -114,6 +129,7 @@
         <p>Check an elite’s difficulty and setting before heading to its encounter area.</p>
         <p>Search a quest by name to find who offers it or accepts its turn-in. Enable Quest interactions to see quest objects on the map.</p>
       </details>
+      </div>
     </aside>
   </main>
   <template id="zone-card-template">

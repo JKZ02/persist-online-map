@@ -64,6 +64,12 @@
   const coordinates = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2, useGrouping: false });
   const animalSpawns = window.atlasAnimalSpawns || [];
   const points = [...data.points, ...animalSpawns];
+  window.mountAtlasQuestGuide({
+    points,
+    focusPoint(point) {
+      choose(point, true);
+    }
+  });
   const counts = Object.create(null);
   const actions = new Set();
   const qualities = new Set();

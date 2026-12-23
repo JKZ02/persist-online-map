@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172324">
+  <title>Ashwater Atlas</title>
+  <link rel="stylesheet" href="atlas.css">
+  <script defer src="atlas-data.js"></script>
+  <script defer src="route-planner.js"></script>
+  <script defer src="atlas.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">✦</span>
+      <div><h1>Ashwater Atlas</h1><p>Persist Online world map</p></div>
+    </div>
+    <div class="basemaps" role="group" aria-label="Map style">
+      <button type="button" data-map="paper" aria-pressed="true">Paper</button>
+      <button type="button" data-map="terrain" aria-pressed="false">Terrain</button>
+    </div>
+  </header>
+  <main class="workspace">
+    <section class="map" id="map" aria-label="Ashwater interactive map" aria-busy="true">
+      <canvas id="canvas" tabindex="0" aria-label="Map. Select a district to see its details. Use arrow keys to pan, plus and minus to zoom, or use the location search."></canvas>
+      <div class="north" aria-hidden="true"><span>N</span><strong>▲</strong></div>
+      <div class="map-tools" aria-label="Map navigation">
+        <button id="zoom-in" type="button" aria-label="Zoom in" title="Zoom in">+</button>
+        <button id="zoom-out" type="button" aria-label="Zoom out" title="Zoom out">−</button>
+        <button id="reset" type="button" aria-label="Fit whole map" title="Fit whole map">⌖</button>
+      </div>
+      <aside class="selection" id="selection" aria-label="Selected location" hidden>
+        <button id="close-selection" class="dismiss" type="button" aria-label="Clear selected location">×</button>
+        <div id="selected-zone-card" hidden></div>
+        <p id="point-kind" class="selection-kind"></p>
+        <h2 id="point-name"></h2>
+        <p id="point-coordinates" class="point-coordinates"></p>
+        <p id="point-quality" class="point-quality" hidden></p>
+        <p id="point-details" class="point-details"></p>
+        <p id="point-area" class="point-area" hidden></p>
+        <dl id="enemy-stats" class="enemy-stats" hidden></dl>
+        <details id="point-quests" class="point-quests" hidden>
+          <summary id="point-quest-title">Quests</summary>
+          <ul id="point-quest-list"></ul>
+        </details>
+      </aside>
+      <div id="zone-preview" class="zone-preview" role="tooltip" hidden></div>
+      <footer class="map-status">
+        <span id="map-coordinate">X — · Z —</span>
+        <span id="zoom-display">100%</span>
+        <span class="map-hint">Drag to pan · Scroll or pinch to zoom</span>
+      </footer>
+      <p class="map-error" id="map-error" role="alert" hidden></p>
+    </section>
+    <aside class="sidebar" aria-label="Find and filter locations">
+      <details class="layers-panel" id="route-panel">
+        <summary>Resource route planner</summary>
+        <div class="resource-control">
+          <label>Resources and stops</label>
+          <div id="route-goals"></div>
+          <button type="button" id="route-add">Add resource</button>
+          <label for="route-min">Minimum quality</label><select id="route-min"></select>
+          <label for="route-max">Maximum quality</label><select id="route-max"></select>
+          <p id="route-start-label">Start: Junction</p>
+          <button type="button" id="route-pick">Pick start on map</button>
+          <label class="route-loop"><input type="checkbox" id="route-loop"> Return to start</label>
+          <button type="button" id="route-generate">Generate route</button>
+          <button type="button" id="route-clear">Clear route</button>
+          <p id="route-summary" aria-live="polite"></p>
+          <ol id="route-list"></ol>
+        </div>
+      </details>
+      <section class="search-panel">
+        <label for="search">Find a location</label>
+        <div class="search-field">
+          <span aria-hidden="true">⌕</span>
+          <input type="search" id="search" placeholder="Try Waterfront or blueberries" autocomplete="off">
+        </div>
+        <section id="results-panel" class="results" aria-label="Locations" hidden>
+          <div class="results-head"><p id="results-label" aria-live="polite"></p><button id="clear-results" type="button">Clear</button></div>
+          <ul id="results-list"></ul>
+        </section>
+      </section>
+      <section class="layers-panel">
+        <div class="section-title"><h2>Map layers</h2><button id="reset-layers" type="button">Reset</button></div>
+        <div id="layers"></div>
+        <div id="resource-control" class="resource-control" hidden>
+          <label for="resource-type">Harvest action</label>
+          <select id="resource-type"><option value="">All harvest actions</option></select>
+          <label for="resource-quality">Node quality</label>
+          <select id="resource-quality"><option value="">All qualities</option></select>
+        </div>
+        <div class="boundaries">
+          <label><input id="zone-colors" type="checkbox" checked> Zone colors</label>
+          <label><input id="game-icons" type="checkbox" checked> Game icons</label>
+          <label><input id="boundaries" type="checkbox"> District outlines</label>
+        </div>
+      </section>
+      <p class="sidebar-note">Enemy and loot availability can vary.</p>
+      <details class="layers-panel" id="recipe-guide" hidden>
+        <summary>Cooking recipes</summary>
+        <div class="resource-control">
+          <label for="recipe-select">Recipe</label>
+          <select id="recipe-select"></select>
+          <p id="recipe-ingredients"></p>
+        </div>
+      </details>
+      <details class="layers-panel">
+        <summary>Map tips</summary>
+        <p>Use Node quality to narrow your gathering route. Click a node to see its quality and location.</p>
+        <p>Check an elite’s difficulty and setting before heading to its encounter area.</p>
+        <p>Search a quest by name to find who offers it or accepts its turn-in. Enable Quest interactions to see quest objects on the map.</p>
+      </details>
+    </aside>
+  </main>
+  <template id="zone-card-template">
+    <div class="zone-card">
+      <canvas class="zone-silhouette" width="104" height="104" aria-hidden="true"></canvas>
+      <div class="zone-card-body">
+        <p class="zone-card-name"></p>
+        <p class="zone-card-type"><span aria-hidden="true"></span><span class="zone-type-label"></span></p>
+        <div class="zone-difficulty" aria-label="Difficulty levels"></div>
+      </div>
+    </div>
+  </template>
+</body>
+</html>

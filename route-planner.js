@@ -1,12 +1,10 @@
 (() => {
   const quality = ["Poor", "Common", "Good", "Remarkable", "Excellent", "Superior"];
-  const resourceName = (name) => {
-    if (/^Cut down (?:Birch |Fir )?Tree$/.test(name)) return "Wood";
-    if (/^(?:Collect Stones|Mine Stone|Mine Broken Stone Pillar)$/.test(name)) return "Stone";
-    if (name === "Mine Ore") return "Ore";
-    if (/^Mine Concrete Slabs?$/.test(name)) return "Concrete slabs";
-    const crop = name.match(/^Harvest (?:(?:Wild|Swamp) )?(.+?)(?: Tree)?$/);
-    return crop ? crop[1] : null;
+  const resourcesFor = (point) => {
+    const yields = window.atlasResourceYields[point.id];
+    if (yields) return yields;
+    const crop = point.name.match(/^Harvest (?:(?:Wild|Swamp) )?(.+?)(?: Tree)?$/);
+    return crop ? [crop[1]] : [];
   };
   const distance = (a,b) => Math.hypot(a.x-b.x,a.z-b.z);
   const length = (start,route,loop) => {
@@ -30,34 +28,45 @@
     return route;
   }
   function solve(start, pools, goals, loop) {
-    const missing=new Map(), quotas=new Map();
+    const quotas=new Map();
     for (const [type,n] of goals) {
       const available=pools.get(type)?.length||0;
       quotas.set(type,Math.min(n,available));
-      if (available<n) missing.set(type,n-available);
     }
     const viable=[...quotas].filter(([,n])=>n>0);
-    let best=[], bestDistance=Infinity;
+    let best=[], bestDistance=Infinity, bestUnfilled=Infinity, missing=new Map(goals);
     for (const first of [null,...viable.map(([type])=>type)]) {
       const remaining=new Map(viable), used=new Set(), route=[];
       let spot=start;
       while (remaining.size) {
         let next=null, score=Infinity;
-        for (const [type,n] of remaining) {
+        for (const type of remaining.keys()) {
           if (!route.length && first && first!==type) continue;
           for (const p of pools.get(type)) {
             if (used.has(p.id)) continue;
-            const cost=distance(spot,p)-(loop?0.12*distance(spot,start)-0.12*distance(p,start):0);
-            if (cost<score) { score=cost; next={p,type,n}; }
+            const matches=resourcesFor(p).filter(resource=>remaining.has(resource));
+            const cost=(distance(spot,p)-(loop?0.12*distance(spot,start)-0.12*distance(p,start):0))/matches.length;
+            if (cost<score) { score=cost; next={p,matches}; }
           }
         }
         if (!next) break;
         route.push(next.p); used.add(next.p.id); spot=next.p;
-        if (next.n===1) remaining.delete(next.type); else remaining.set(next.type,next.n-1);
+        for (const type of next.matches) {
+          const count=remaining.get(type);
+          if (count===1) remaining.delete(type); else remaining.set(type,count-1);
+        }
       }
       improve(start,route,loop);
       const total=length(start,route,loop);
-      if (total<bestDistance) { bestDistance=total; best=route; }
+      const shortfall=new Map();
+      for (const [type,n] of goals) {
+        const unfilled=n-quotas.get(type)+(remaining.get(type)||0);
+        if (unfilled) shortfall.set(type,unfilled);
+      }
+      const unfilled=[...shortfall.values()].reduce((sum,n)=>sum+n,0);
+      if (unfilled<bestUnfilled || (unfilled===bestUnfilled && total<bestDistance)) {
+        bestUnfilled=unfilled; bestDistance=total; best=route; missing=shortfall;
+      }
     }
     return {stops:best,distance:bestDistance,missing};
   }
@@ -66,10 +75,10 @@
     const all=new Map();
     for (const p of points) {
       if (p.kind!=="resource_node") continue;
-      const type=resourceName(p.name);
-      if (!type) continue;
-      if (!all.has(type)) all.set(type,[]);
-      all.get(type).push(p);
+      for (const type of resourcesFor(p)) {
+        if (!all.has(type)) all.set(type,[]);
+        all.get(type).push(p);
+      }
     }
     const names=[...all.keys()].sort();
     for (const [i,label] of quality.entries()) {
@@ -121,7 +130,8 @@
         "No matching stops in this quality range.";
       for (const p of result.stops) {
         const li=document.createElement("li"), button=document.createElement("button");
-        button.textContent=resourceName(p.name)+" · "+p.quality+" Quality";
+        const relevant=resourcesFor(p).filter(type=>goals.has(type));
+        button.textContent=relevant.join(", ")+" · "+p.name+" · "+p.quality+" Quality";
         button.onclick=()=>select(p); li.append(button); $("route-list").append(li);
       }
       if(result.stops.length)focus([start,...result.stops]);

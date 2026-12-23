@@ -29,6 +29,9 @@ button:focus-visible, input:focus-visible, select:focus-visible, canvas:focus-vi
 }
 .brand h1 { font: bold 24px/1 Georgia, serif; margin: 0; white-space: nowrap; }
 .brand p { color: var(--muted); font-size: 12px; margin: 5px 0 0; }
+.header-actions { display: flex; align-items: center; gap: clamp(6px, 2vw, 18px); }
+.header-link { color: var(--accent); font-size: 13px; font-weight: 650; text-underline-offset: 3px; white-space: nowrap; }
+.header-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .basemaps { display: flex; padding: 3px; border: 1px solid var(--line); border-radius: 9px; gap: 2px; }
 .basemaps button { background: transparent; padding: 6px 13px; border: 0; border-radius: 6px; font-size: 13px; }
 .basemaps button[aria-pressed="true"] { background: var(--accent); color: #24281d; font-weight: 650; }

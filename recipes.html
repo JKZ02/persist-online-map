@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172324">
+  <title>Cooking Recipes | Ashwater Atlas</title>
+  <link rel="stylesheet" href="atlas.css">
+  <link rel="stylesheet" href="recipes.css">
+  <script defer src="recipe-data.js"></script>
+  <script defer src="recipes.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">✦</span>
+      <div><h1>Ashwater Atlas</h1><p>Persist Online world map</p></div>
+    </div>
+    <a class="header-link" href="index.html">World map</a>
+  </header>
+  <main class="recipe-browser" aria-labelledby="recipes-title">
+    <h2 id="recipes-title">Cooking recipes</h2>
+    <label for="recipe-search">Search by recipe or ingredient</label>
+    <input id="recipe-search" type="search" placeholder="Try Honey or Blueberries">
+    <p class="recipe-status" id="recipe-status" role="status"></p>
+    <ul class="recipe-grid" id="recipe-results"></ul>
+  </main>
+</body>
+</html>

@@ -17,9 +17,12 @@
       <span class="brand-mark" aria-hidden="true">✦</span>
       <div><h1>Ashwater Atlas</h1><p>Persist Online world map</p></div>
     </div>
-    <div class="basemaps" role="group" aria-label="Map style">
-      <button type="button" data-map="paper" aria-pressed="true">Paper</button>
-      <button type="button" data-map="terrain" aria-pressed="false">Terrain</button>
+    <div class="header-actions">
+      <a class="header-link" href="recipes.html">Recipes</a>
+      <div class="basemaps" role="group" aria-label="Map style">
+        <button type="button" data-map="paper" aria-pressed="true">Paper</button>
+        <button type="button" data-map="terrain" aria-pressed="false">Terrain</button>
+      </div>
     </div>
   </header>
   <main class="workspace">
@@ -99,14 +102,6 @@
         </div>
       </section>
       <p class="sidebar-note">Enemy and loot availability can vary.</p>
-      <details class="layers-panel" id="recipe-guide" hidden>
-        <summary>Cooking recipes</summary>
-        <div class="resource-control">
-          <label for="recipe-select">Recipe</label>
-          <select id="recipe-select"></select>
-          <p id="recipe-ingredients"></p>
-        </div>
-      </details>
       <details class="layers-panel">
         <summary>Map tips</summary>
         <p>Use Node quality to narrow your gathering route. Click a node to see its quality and location.</p>

@@ -66,17 +66,6 @@
   const qualities = new Set();
   const qualityOrder = ["Poor", "Common", "Good", "Remarkable", "Excellent", "Superior", "Unverified"];
   const recipes = data.recipes || [];
-  const recipeSelector = $("recipe-select");
-  if (recipes.length) {
-    $("recipe-guide").hidden = false;
-    recipes.forEach(([name], index) => recipeSelector.add(new Option(name, String(index))));
-    const showRecipe = () => {
-      const ingredients = recipes[Number(recipeSelector.value)][1];
-      $("recipe-ingredients").textContent = "Ingredients: " + ingredients.join(", ");
-    };
-    recipeSelector.addEventListener("change", showRecipe);
-    showRecipe();
-  }
   const pointerPositions = new Map();
   const hitContext = document.createElement("canvas").getContext("2d");
   const mapImages = {};

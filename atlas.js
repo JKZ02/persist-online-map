@@ -67,7 +67,7 @@
   window.mountAtlasQuestGuide({
     points,
     focusPoint(point) {
-      choose(point, true);
+      choose(point, true, {questTarget: true});
     }
   });
   const counts = Object.create(null);
@@ -89,6 +89,7 @@
   let resourceQuality = "";
   let visiblePoints = [];
   let selected = null;
+  let selectedFromQuest = false;
   let hoveredZone = null;
   let drawnMarkers = [];
   let frame = 0;
@@ -449,16 +450,36 @@
     }
     if (scale / view.fit >= 2.3) drawLabels(labels);
     drawKeyMarkers(keyMarkers, iconHeight, showGameIcons);
+    const projectRoutePoint = point => ({x: x + point.px * scale, y: y + point.py * scale});
+    if (selectedFromQuest) routePlanner.draw(ctx, projectRoutePoint);
     if (selected) {
       const sx = selected.px * scale + x;
       const sy = selected.py * scale + y;
-      circle(sx, sy, 8, "#172324", "#fff3c9", 2);
+      if (selectedFromQuest) {
+        circle(sx, sy, 19, "#172324", "#101617", 7);
+        circle(sx, sy, 19, "#172324", "#ffdf74", 3);
+      } else {
+        circle(sx, sy, 8, "#172324", "#fff3c9", 2);
+      }
       const icon = drawGameIcon(selected, sx, sy, 30 + (selected.priority || 0) * 5, showGameIcons);
-      if (!icon) circle(sx, sy, 4, layers[selected.layer].color, "#172324");
-      drawnMarkers.push({ ...(icon || { x: sx, y: sy, radius: 14 }), points: [selected], priority: 4 });
+      if (!icon) circle(sx, sy, selectedFromQuest ? 6 : 4, selectedFromQuest ? "#ffdf74" : layers[selected.layer].color, "#172324");
+      drawnMarkers.push({ ...(icon || { x: sx, y: sy, radius: selectedFromQuest ? 22 : 14 }), points: [selected], priority: 4 });
       if (icon) drawnMarkers.push({ x: sx, y: sy, radius: 9, points: [selected], priority: 4 });
+      if (selectedFromQuest) {
+        ctx.save();
+        ctx.font = "700 12px Segoe UI, sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "top";
+        ctx.lineWidth = 4;
+        ctx.lineJoin = "round";
+        ctx.strokeStyle = "#101617";
+        ctx.fillStyle = "#ffdf74";
+        ctx.strokeText("Quest target", sx, sy + 25);
+        ctx.fillText("Quest target", sx, sy + 25);
+        ctx.restore();
+      }
     }
-    routePlanner.draw(ctx, (point) => ({x: x+point.px*scale, y: y+point.py*scale}));
+    if (!selectedFromQuest) routePlanner.draw(ctx, projectRoutePoint);
     $("zoom-display").textContent = Math.round(scale / view.fit * 100) + "%";
   }
 
@@ -696,7 +717,7 @@
     tip.style.top = Math.max(margin, Math.min(view.h - tip.offsetHeight - margin, top)) + "px";
   }
 
-  function choose(point, center = false) {
+  function choose(point, center = false, {questTarget = false} = {}) {
     hideZonePreview();
     if (center) {
       activeLayers.add(point.layer);
@@ -715,6 +736,7 @@
       centerOn(point.px, point.py, Math.max(view.fit * 6, view.scale));
     }
     selected = point;
+    selectedFromQuest = questTarget;
     const zone = zones.get(point.zoneId);
     selectedZoneCard.container.hidden = !zone;
     if (zone) renderZoneCard(selectedZoneCard, zone);
@@ -824,6 +846,7 @@
 
   function clearSelection() {
     selected = null;
+    selectedFromQuest = false;
     $("selection").hidden = true;
     requestDraw();
   }

@@ -69,6 +69,12 @@ canvas.over-marker { cursor: pointer; }
 .quest-guide-locations button { text-align: left; padding: 6px 8px; }
 .quest-guide-locations button:hover { border-color: var(--accent); }
 .quest-guide-locations small { display: block; color: var(--accent); }
+.quest-walkthrough { margin: 4px 0 10px; padding-left: 18px; }
+.quest-walkthrough li + li { margin-top: 6px; }
+.quest-walkthrough button {
+  display: block; margin-top: 4px; padding: 3px 7px; color: var(--accent);
+  background: var(--panel-high); border: 1px solid var(--line); border-radius: 5px;
+}
 .search-panel, .layers-panel { padding: 19px 19px 16px; }
 .search-panel { border-bottom: 1px solid var(--line); }
 .search-panel > label, .section-title h2 { font-size: 15px; font-weight: 650; }
@@ -190,6 +196,7 @@ input[type="checkbox"] { width: 15px; height: 15px; margin: 0; accent-color: var
 .zone-card-type > :first-child { width: 7px; height: 7px; border-radius: 2px; background: #86c3ff; }
 .zone-card-type.open-area > :first-child { background: #a4ca8f; border-radius: 50%; }
 .zone-difficulty { display: flex; gap: 9px; flex-wrap: wrap; align-items: center; margin-top: 7px; }
+.zone-difficulty-group { display: inline-flex; gap: 2px; align-items: baseline; }
 .zone-difficulty img { height: 15px; width: auto; object-fit: contain; }
 #selected-zone-card + .selection-kind[hidden] ~ .point-coordinates { margin-top: 9px; }
 .map-error { position: absolute; top: 20%; left: 10%; right: 10%; background: var(--panel); padding: 12px; }

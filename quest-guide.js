@@ -14,6 +14,7 @@
       quest,
       locations: quest.locations.filter(location => byId.has(location.id)),
       searchText: normalize([quest.title, ...(quest.objectives || []), quest.briefing || "",
+        ...(quest.walkthrough?.steps || []).map(step => step.text), quest.walkthrough?.clue || "",
         ...quest.locations.map(location => location.label)].join(" "))
     }));
 
@@ -38,6 +39,23 @@
         body.append(element("h3", "Quest briefing"), element("p", quest.briefing));
       } else {
         body.append(element("p", "Objective details unavailable."));
+      }
+      if (quest.walkthrough) {
+        body.append(element("h3", "Walkthrough"));
+        const steps = element("ol");
+        steps.className = "quest-walkthrough";
+        for (const step of quest.walkthrough.steps) {
+          const row = element("li", step.text);
+          if (byId.has(step.id)) {
+            const button = element("button", step.label || "Show on map");
+            button.type = "button";
+            button.addEventListener("click", () => focusPoint(byId.get(step.id)));
+            row.append(button);
+          }
+          steps.append(row);
+        }
+        body.append(steps);
+        if (quest.walkthrough.clue) body.append(element("p", quest.walkthrough.clue));
       }
       if (locations.length) {
         body.append(element("h3", "Map locations"));

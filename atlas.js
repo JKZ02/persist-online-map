@@ -620,11 +620,20 @@
     card.type.classList.toggle("open-area", card.typeLabel.textContent !== "Town");
     card.difficulty.replaceChildren();
     card.difficulty.hidden = !zone.rings.length;
-    for (const level of zone.rings) {
+    for (const [index, level] of zone.rings.entries()) {
+      const group = document.createElement("span");
+      group.className = "zone-difficulty-group";
       const icon = document.createElement("img");
       icon.src = "images/difficulty/" + level + ".png";
       icon.alt = "Difficulty level " + level;
-      card.difficulty.append(icon);
+      group.append(icon);
+      if (index < zone.rings.length - 1) {
+        const comma = document.createElement("span");
+        comma.textContent = ",";
+        comma.setAttribute("aria-hidden", "true");
+        group.append(comma);
+      }
+      card.difficulty.append(group);
     }
 
     const { canvas } = card;

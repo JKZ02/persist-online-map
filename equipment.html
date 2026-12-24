@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="recipes.css">
   <link rel="stylesheet" href="equipment.css">
   <script defer src="equipment-data.js"></script>
+  <script defer src="crafting-ranges.js"></script>
   <script defer src="equipment.js"></script>
 </head>
 <body>
@@ -39,5 +40,21 @@
     <p id="equipment-status" class="recipe-status" role="status"></p>
     <ul class="recipe-grid" id="equipment-results"></ul>
   </main>
+  <dialog id="item-preview" class="item-preview" aria-labelledby="preview-title">
+    <form method="dialog"><button class="dismiss" aria-label="Close item preview" autofocus>×</button></form>
+    <header class="preview-header">
+      <img id="preview-icon" alt="" width="76" height="76">
+      <div><h2 id="preview-title"></h2><p id="preview-type"></p></div>
+    </header>
+    <div id="preview-controls" class="equipment-filters">
+      <label>Quality<select id="preview-quality"><option value="">Base values</option></select></label>
+      <label>Crafting range<select id="preview-level" disabled><option value="">Select a quality</option></select></label>
+    </div>
+    <button id="preview-reference" class="preview-button" type="button" aria-pressed="false" hidden>Show in-game example</button>
+    <p id="preview-note" class="preview-note" role="status"></p>
+    <div class="preview-dps" id="preview-dps" hidden><strong id="preview-dps-value"></strong> DPS</div>
+    <dl id="preview-stats" class="equipment-stats"></dl>
+    <p id="preview-description" class="equipment-description"></p>
+  </dialog>
 </body>
 </html>
